@@ -15,7 +15,7 @@ struct AOC: ParsableCommand {
 
     mutating func run() throws {
         let lines = readLines(path: fd)
-        dayTwo(input: lines)
+        dayTwoPartTwo(input: lines)
     }
 
     // Reading lines of text from a file
@@ -71,6 +71,7 @@ struct AOC: ParsableCommand {
         print("delta \(delta)")
         return delta
     }
+
     func dayTwo(input: [String]) {
         let inputStr = input[0]
         // print("inputStr: \(inputStr)")
@@ -85,6 +86,40 @@ struct AOC: ParsableCommand {
             }
         }
         print("my count \(count)")
+    }
+
+    func dayTwoPartTwo(input: [String]) {
+        var myInput = input[0]
+        var myDict = ["r": 0, "o": 0, "y": 0, "g": 0, "b": 0, "v": 0]
+        for chr in myInput {
+            switch chr {
+            case "r":
+                myDict["r"] = myDict["r"]! + 1
+            case "o":
+                myDict["o"] = myDict["o"]! + 1
+            case "y":
+                myDict["y"] = 1 + myDict["y"]!
+            case "g":
+                myDict["g"] = 1 + myDict["g"]!
+            case "b":
+                myDict["b"] = 1 + myDict["b"]!
+            case "v":
+                myDict["v"] = 1 + myDict["v"]!
+            default:
+                print("whot")
+            }
+        }
+        //print(myDict)
+        let rval = (myDict["r"]! * 6) - 1
+        let oval = (myDict["o"]! * 6) - 1
+        let yval = (myDict["y"]! * 6) - 1
+        let gval = (myDict["g"]! * 6) - 1
+        let vval = (myDict["v"]! * 6) - 1
+        let ans: Int =
+            rval + oval + yval
+            + gval + vval
+        print(ans)
+
     }
 
 }
