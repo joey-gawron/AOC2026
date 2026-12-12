@@ -14,9 +14,8 @@ struct AOC: ParsableCommand {
     var fd: String
 
     mutating func run() throws {
-        print("Hello, world!")
         let lines = readLines(path: fd)
-        dayOne(input: lines)
+        dayTwo(input: lines)
     }
 
     // Reading lines of text from a file
@@ -53,13 +52,39 @@ struct AOC: ParsableCommand {
         // Parsing dict to get top 3
         // print(emptyDict)
         // sorting dictionary
-        let sortedDict = inputDict.sorted{$0.value < $1.value}
+        let sortedDict = inputDict.sorted { $0.value < $1.value }
         print(sortedDict)
         let val0 = Int(sortedDict[0].key) ?? 0
         let val1 = Int(sortedDict[1].key) ?? 0
         let val2 = Int(sortedDict[2].key) ?? 0
-        let ans =  val0 * val1 * val2
+        let ans = val0 * val1 * val2
         print(ans)
+    }
+    // ROYGBV
+    let sequenc = "roygbv"
+
+    func distanceBetween(currentLoc: Int, nextLoc: Int) -> Int {
+        var delta = nextLoc - currentLoc
+        if delta <= 0 {
+            delta = delta + sequenc.count
+        }
+        print("delta \(delta)")
+        return delta
+    }
+    func dayTwo(input: [String]) {
+        let inputStr = input[0]
+        // print("inputStr: \(inputStr)")
+        var count = 0
+        var location = 0
+        for chr in inputStr {
+            if let loc = sequenc.firstIndex(of: chr) {
+                var nextLoc = sequenc.distance(
+                    from: sequenc.startIndex, to: loc)
+                count = count + distanceBetween(currentLoc: location, nextLoc: nextLoc)
+                location = nextLoc
+            }
+        }
+        print("my count \(count)")
     }
 
 }
