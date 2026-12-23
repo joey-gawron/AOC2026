@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": ["./day4.txt"],
+            "cwd": "${workspaceFolder:AOC2026}",
+            "name": "Debug AOC",
+            "target": "AOC",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug AOC"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:AOC2026}",
+            "name": "Release AOC",
+            "target": "AOC",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release AOC"
+        },
+    ]
+}

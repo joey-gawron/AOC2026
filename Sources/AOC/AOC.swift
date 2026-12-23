@@ -15,7 +15,7 @@ struct AOC: ParsableCommand {
 
     mutating func run() throws {
         let lines = readLines(path: fd)
-        dayTwoPartTwo(input: lines)
+        dayFourPartOne(input: lines)
     }
 
     // Reading lines of text from a file
@@ -32,8 +32,8 @@ struct AOC: ParsableCommand {
         // 2. Split into an array of lines (omitting empty trailing lines)
         let lines = contents.split(whereSeparator: \.isNewline)
 
-        let stings = lines.map { String($0) }
-        return stings
+        let strings = lines.map { String($0) }
+        return strings
     }
     // Daily problems
     //
@@ -81,6 +81,7 @@ struct AOC: ParsableCommand {
             if let loc = sequenc.firstIndex(of: chr) {
                 var nextLoc = sequenc.distance(
                     from: sequenc.startIndex, to: loc)
+
                 count = count + distanceBetween(currentLoc: location, nextLoc: nextLoc)
                 location = nextLoc
             }
@@ -89,7 +90,7 @@ struct AOC: ParsableCommand {
     }
 
     func dayTwoPartTwo(input: [String]) {
-        var myInput = input[0]
+        let myInput = input[0]
         var myDict = ["r": 0, "o": 0, "y": 0, "g": 0, "b": 0, "v": 0]
         for chr in myInput {
             switch chr {
@@ -119,7 +120,61 @@ struct AOC: ParsableCommand {
             rval + oval + yval
             + gval + vval
         print(ans)
-
     }
 
+    class Graph {
+        // Internal Graph Data
+        var data: [String] = []
+        // how tall is the graph
+        var maxY = 0
+        // How wide is the graph
+        var maxX = 0
+        // All tree locations
+        var treeLocations: [[Int]] = [[]]
+        init(data: [String]) {
+            self.data = data
+            // Generating some static data to reuse
+            self.maxX = data[0].count
+            self.maxY = data.count
+            getAllTrees()
+            var currentSum = 0
+            for tree in treeLocations {
+                currentSum = currentSum + checkAllPossibleSquares(locationX: tree[0], locationY: tree[1])
+            }
+            print(currentSum)
+        }
+        /// Gets the location of all the trees in an easily accesible list
+        func getAllTrees() {
+            // Iterate through data collecting all of the trees
+            for (yposition, y) in data.enumerated() {
+                for (xposisition, x) in y.enumerated() {
+                    if x == "#" {
+                        treeLocations.append([xposisition, yposition])
+                    }
+                }
+            }
+            treeLocations = treeLocations.reversed().dropLast().reversed()
+            //print(treeLocations)
+        }
+        /// Given a specific location find all possible squares
+        func checkAllPossibleSquares(locationX: Int, locationY: Int) -> Int {
+            var localSum = 0
+            let edge = self.maxX - locationX
+            for offset in 1...edge {
+                if offset != 0 {
+                    if treeLocations.contains([locationX+offset, locationY+offset]), 
+                    treeLocations.contains([locationX, locationY+offset]), 
+                    treeLocations.contains([locationX + offset, locationY]) {
+                        localSum = localSum + 1
+                    }
+                }
+            }
+            return localSum
+        }
+
+    }
+    func dayThree(input: [String]) {
+        let g = Graph(data: input)
+        g.getAllTrees()
+    }
 }
