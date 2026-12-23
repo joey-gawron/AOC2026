@@ -32,8 +32,8 @@ struct AOC: ParsableCommand {
         // 2. Split into an array of lines (omitting empty trailing lines)
         let lines = contents.split(whereSeparator: \.isNewline)
 
-        let strings = lines.map { String($0) }
-        return strings
+        let stings = lines.map { String($0) }
+        return stings
     }
     // Daily problems
     //
@@ -90,7 +90,7 @@ struct AOC: ParsableCommand {
     }
 
     func dayTwoPartTwo(input: [String]) {
-        let myInput = input[0]
+        var myInput = input[0]
         var myDict = ["r": 0, "o": 0, "y": 0, "g": 0, "b": 0, "v": 0]
         for chr in myInput {
             switch chr {
@@ -120,6 +120,7 @@ struct AOC: ParsableCommand {
             rval + oval + yval
             + gval + vval
         print(ans)
+
     }
 
     class Graph {
@@ -137,11 +138,6 @@ struct AOC: ParsableCommand {
             self.maxX = data[0].count
             self.maxY = data.count
             getAllTrees()
-            var currentSum = 0
-            for tree in treeLocations {
-                currentSum = currentSum + checkAllPossibleSquares(locationX: tree[0], locationY: tree[1])
-            }
-            print(currentSum)
         }
         /// Gets the location of all the trees in an easily accesible list
         func getAllTrees() {
@@ -153,28 +149,15 @@ struct AOC: ParsableCommand {
                     }
                 }
             }
-            treeLocations = treeLocations.reversed().dropLast().reversed()
-            //print(treeLocations)
+            print(treeLocations)
         }
         /// Given a specific location find all possible squares
         func checkAllPossibleSquares(locationX: Int, locationY: Int) -> Int {
-            var localSum = 0
-            let edge = self.maxX - locationX
-            for offset in 1...edge {
-                if offset != 0 {
-                    if treeLocations.contains([locationX+offset, locationY+offset]), 
-                    treeLocations.contains([locationX, locationY+offset]), 
-                    treeLocations.contains([locationX + offset, locationY]) {
-                        localSum = localSum + 1
-                    }
-                }
-            }
-            return localSum
+            return 0
         }
 
     }
     func dayThree(input: [String]) {
         let g = Graph(data: input)
-        g.getAllTrees()
     }
 }

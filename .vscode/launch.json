@@ -20,5 +20,15 @@
             "configuration": "release",
             "preLaunchTask": "swift: Build Release AOC"
         },
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "AOC",
+            "program": "${workspaceFolder}/.build/debug/AOC",
+            "args": ["./day4.txt"],
+            "cwd": "${workspaceFolder}",
+            "talon.product": "AOC",
+            "talon.preLaunch": ["swift", "build", "--product", "AOC"]
+        },
     ]
 }
